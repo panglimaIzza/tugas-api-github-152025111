@@ -52,6 +52,31 @@ def tambah_data():
     except requests.exceptions.RequestException:
         print("\n[Error] Server API belum berjalan atau tidak dapat dihubungi.")
 
+def ubah_data(id_mhs):
+    nama = input("Masukkan Nama baru (kosongkan jika tidak diubah)    : ")
+    nim = input("Masukkan NIM baru (kosongkan jika tidak diubah)     : ")
+    jurusan = input("Masukkan Jurusan baru (kosongkan jika tidak diubah) : ")
+    
+    payload = {}
+    if nama:
+        payload["nama"] = nama
+    if nim:
+        payload["nim"] = nim
+    if jurusan:
+        payload["jurusan"] = jurusan
+
+    try:
+        respons = requests.put(f"{BASE_URL}/{id_mhs}", json=payload, timeout=10)
+        if respons.status_code == 200:
+            mhs = respons.json()
+            print(f"\nBerhasil memperbarui data ID {mhs['id']} ({mhs['nama']})!")
+        elif respons.status_code == 404:
+            print("\nData mahasiswa tidak ditemukan.")
+        else:
+            print(f"\nGagal memperbarui data. Status code: {respons.status_code}")
+    except requests.exceptions.RequestException:
+        print("\n[Error] Server API belum berjalan atau tidak dapat dihubungi.")
+
 def hapus_data(id_mhs):
     try:
         respons = requests.delete(f"{BASE_URL}/{id_mhs}", timeout=10)
@@ -70,10 +95,11 @@ def menu():
         print("1. Lihat semua mahasiswa (GET)")
         print("2. Cari mahasiswa berdasarkan id (GET)")
         print("3. Tambah mahasiswa (POST)")
-        print("4. Hapus mahasiswa (DELETE)")
-        print("5. Keluar")
+        print("4. Perbarui mahasiswa (PUT)")
+        print("5. Hapus mahasiswa (DELETE)")
+        print("6. Keluar")
         
-        pilihan = input("Pilih menu (1-5): ")
+        pilihan = input("Pilih menu (1-6): ")
         
         if pilihan == "1":
             ambil_semua()
@@ -83,9 +109,12 @@ def menu():
         elif pilihan == "3":
             tambah_data()
         elif pilihan == "4":
+            id_mhs = input("Masukkan ID mahasiswa yang akan diubah: ")
+            ubah_data(id_mhs)
+        elif pilihan == "5":
             id_mhs = input("Masukkan ID mahasiswa yang akan dihapus: ")
             hapus_data(id_mhs)
-        elif pilihan == "5":
+        elif pilihan == "6":
             print("Program selesai.")
             break
         else:
