@@ -40,3 +40,18 @@ def post_tambah_mahasiswa():
 
     mahasiswa.append(mhs_baru)
     return jsonify(mhs_baru), 201
+
+
+#endpoint update mahasiswa 
+@app.route("/mahasiswa/<int:id>", methods=["PUT"])
+def update_mahasiswa(id):
+    data = request.get_json()
+    for mhs in mahasiswa:
+        if mhs["id"] == id:
+            mhs["nama"] = data.get("nama", mhs["nama"])
+            mhs["nim"] = data.get("nim", mhs["nim"])
+            mhs["jurusan"] = data.get("jurusan", mhs["jurusan"])
+            return jsonify(mhs), 200
+    return jsonify({"message": "Mahasiswa tidak ditemukan"}), 404
+
+
