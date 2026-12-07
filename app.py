@@ -63,3 +63,7 @@ def delete_mahasiswa(id):
             return jsonify({"message": "Mahasiswa berhasil dihapus"}), 200
     return jsonify({"message": "Mahasiswa tidak ditemukan"}), 404
 
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
