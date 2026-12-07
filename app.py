@@ -55,3 +55,11 @@ def update_mahasiswa(id):
     return jsonify({"message": "Mahasiswa tidak ditemukan"}), 404
 
 
+@app.route("/mahasiswa/<int:id>", methods=["DELETE"])
+def delete_mahasiswa(id):
+    for i, mhs in enumerate(mahasiswa):
+        if mhs["id"] == id:
+            mahasiswa.pop(i)
+            return jsonify({"message": "Mahasiswa berhasil dihapus"}), 200
+    return jsonify({"message": "Mahasiswa tidak ditemukan"}), 404
+
