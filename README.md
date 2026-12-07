@@ -32,3 +32,6 @@ Aktifkan Virtual Environment & Install Library:
 python -m venv venv
 venv\Scripts\activate
 pip install flask requests
+
+<img width="1075" height="868" alt="image" src="https://github.com/user-attachments/assets/d4b7fde9-6666-4b0a-8f26-755ccca5a96b" />
+<img width="1186" height="530" alt="image" src="https://github.com/user-attachments/assets/9eaf956f-701b-4db6-bb60-d52ba8dc871b" />
